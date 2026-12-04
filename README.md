@@ -22,14 +22,7 @@ A small, testable Python ETL pipeline for **synthetic healthcare encounter event
 
 ## Pipeline
 
-```text
-CSV source
-  -> schema and value validation
-  -> normalize dates, categories and amounts
-  -> deduplicate by event_id
-  -> cleaned_events.csv
-  -> daily_summary.csv + quality_report.json
-```
+![HealthStream ETL flow with verified sample counts](docs/etl-flow.svg)
 
 ## Quick start
 
@@ -47,6 +40,16 @@ python -m unittest discover -s tests -v
 - `cleaned_events.csv` — normalized, valid, unique events.
 - `daily_summary.csv` — encounter count and total amount grouped by date and encounter type.
 - `quality_report.json` — input, accepted, rejected, duplicate counts, and row-level rejection reasons.
+
+### Verified sample run
+
+Running the checked-in synthetic sample produces **7 input rows: 4 accepted, 3 rejected**. The quality report identifies one duplicate event ID, one invalid date, and one invalid amount. The rejected values themselves are not copied into the report.
+
+| Output | Proof in the sample |
+|---|---|
+| `cleaned_events.csv` | 4 accepted, normalized, unique rows |
+| `daily_summary.csv` | Deterministic totals from accepted rows |
+| `quality_report.json` | 7 input · 4 accepted · 3 rejected · status `completed_with_rejections` |
 
 ## Validation and data-quality rules
 
@@ -81,7 +84,7 @@ HealthStream-ETL/
 
 GitHub Actions runs the unit tests and a sample end-to-end pipeline check on pushes and pull requests. Regression coverage includes Decimal rounding, empty datasets, malformed CSV input, duplicate headers, surplus fields, invalid dates, and source-row diagnostics.
 
-See [workflow runs](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions) for the recorded CI history.
+See [the passing CI run for the current default-branch commit](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions/runs/41742256727) or the [workflow history](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions).
 
 ## Scope and limitations
 
