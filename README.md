@@ -84,7 +84,7 @@ HealthStream-ETL/
 
 GitHub Actions runs the unit tests and a sample end-to-end pipeline check on pushes and pull requests. Regression coverage includes Decimal rounding, empty datasets, malformed CSV input, duplicate headers, surplus fields, invalid dates, and source-row diagnostics.
 
-See [the passing CI run for the current default-branch commit](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions/runs/41742256727) or the [workflow history](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions).
+See [the latest recorded passing CI run for the default branch (2026-12-07)](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions/runs/47817459624) or the [workflow history](https://github.com/vankudothuadhinaik/HealthStream-ETL/actions).
 
 ## Scope and limitations
 
